@@ -10,17 +10,15 @@ O `CLAUDE.md` começa com a linha `@AGENTS.md`: não apague essa linha.
 
 ## OpenSpec
 
-- O trabalho anda em changes. Caminho padrão: explore (opcional) → propose → revisão humana do plano → apply → archive.
+- O trabalho anda em changes. Caminho padrão: explore (opcional) → propose → revisão humana do plano → apply → verify → archive.
 - Não escreva código antes de o plano ser revisado.
-- A spec viva (`openspec/specs/`) só muda pelo delta de uma change, aplicado pelo sync ou pelo archive. Não a edite à mão.
+- A spec viva (`openspec/specs/`) só muda pelo delta de uma change, aplicado pelo sync ou pelo archive. Não a edite à mão; a exceção é o `## Purpose`, que o OpenSpec manda mudar direto na spec.
 - O `context` do `openspec/config.yaml` diz onde está o PRD e qual é a stack. Antes de cada propose, confira: se faltar um dos dois, acrescente-o no fim do `context`, sem mudar o resto do arquivo, e diga o que acrescentou. A linha do PRD é a que o Handoff do PRD traz; a stack vem do briefing ou da conversa. Se não achar a stack, pergunte antes de seguir.
-- Não edite as skills geradas pelo OpenSpec (`~/.agents/skills/openspec*` e os links delas em `~/.claude/skills/` e `~/.gemini/config/skills/`): o `openspec update` sobrescreve.
-- Para conferir specs e changes: `openspec validate --all --strict --no-interactive`. Rode antes do commit do plano e antes do archive, e não siga com ele reprovando: requisito com mais de 500 caracteres, ou sem `SHALL`/`MUST`, corrige-se na hora (um comportamento por requisito; listas e exemplos vão para os cenários). Se o que reprova estiver na spec viva ou numa change antiga, pare e avise: isso não vira exceção documentada.
-- Capacidade nova: o delta começa pelo `## Purpose` (para que ela serve, 50 caracteres ou mais). Depois do archive, abra a spec nova em `openspec/specs/` e confira que o Purpose não ficou com o marcador `TBD`; se ficou, escreva-o ali, à mão (é o único caso em que a spec viva se edita assim), antes do validate.
+- Para conferir specs e changes: `openspec validate --all --strict --no-interactive`. Rode antes do commit do plano e antes do archive, e não siga com ele reprovando: o que reprova na change em andamento corrige-se na hora. Se o que reprova estiver na spec viva ou numa change antiga, pare e avise: isso não vira exceção documentada.
 
 ## Versão do OpenSpec
 
-- Sempre confira a versão do OpenSpec: rode `openspec version --check --json` e compare a instalada (`version`) com a última (`update.latest`). Se forem diferentes, avise em uma linha.
+- Antes de cada propose, rode `openspec version --check`. Se a saída não disser `OpenSpec is up to date.`, avise em uma linha.
 
 ## Contexto limpo
 
@@ -31,8 +29,7 @@ O `CLAUDE.md` começa com a linha `@AGENTS.md`: não apague essa linha.
 
 ## Modelo
 
-- Recomendação do OpenSpec: use o modelo de raciocínio mais forte do assistente em todas as etapas (explore, propose, apply, verify e archive). O archive também precisa dele, porque funde o delta na spec viva.
-- Não sugira trocar para um modelo mais simples no meio de uma change.
+- Não sugira trocar para um modelo mais simples no meio de uma change: o OpenSpec recomenda o modelo de raciocínio mais forte do assistente em todas as etapas.
 
 ## Git
 

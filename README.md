@@ -1,12 +1,12 @@
 # Trilha AI: desenvolvimento assistido por IA com SDD e OpenSpec
 
-**Versão do método:** 2.10.0, de 28 nov. 2026, para o OpenSpec 2.1 e 2.2.
+**Versão do método:** 2.11.0, de 28 nov. 2026, para o OpenSpec 2.1 e 2.2.
 
 O método é o [OpenSpec](https://openspec.dev) padrão, mais um arquivo de instruções com regras comuns para o Claude Code, o Codex e o Antigravity. Não há script nem programa a instalar além das ferramentas oficiais: tudo são arquivos de texto, nos lugares que cada ferramenta já lê.
 
 | Arquivo | Para que serve |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | As regras: o ciclo do OpenSpec, a versão do OpenSpec (a IA sempre compara a versão instalada com a última e avisa em uma linha se forem diferentes), o contexto limpo, o modelo (o de raciocínio mais forte do assistente em todas as etapas, como recomenda o OpenSpec, sem troca no meio de uma change), o git (uma branch por change e, no apply, um commit por grupo de tarefas), a versão (cada change arquivada vira uma versão no `CHANGELOG.md`, com tag) e a seção "Este projeto" (a IA preenche como rodar e testar). O Codex e o Antigravity leem este arquivo |
+| [AGENTS.md](AGENTS.md) | As regras: o ciclo do OpenSpec, a versão do OpenSpec (antes de cada propose, a IA confere a versão instalada e avisa em uma linha se houver versão nova), o contexto limpo, o modelo (a IA não sugere trocar para um modelo mais simples no meio de uma change, porque o OpenSpec recomenda o de raciocínio mais forte do assistente em todas as etapas), o git (uma branch por change e, no apply, um commit por grupo de tarefas), a versão (cada change arquivada vira uma versão no `CHANGELOG.md`, com tag) e a seção "Este projeto" (a IA preenche como rodar e testar). O Codex e o Antigravity leem este arquivo |
 | [CLAUDE.md](CLAUDE.md) | Uma linha só, `@AGENTS.md`, que faz o Claude Code ler o `AGENTS.md` |
 | [prompt-gerar-prd.md](prompt-gerar-prd.md) | O prompt que escreve o PRD de um produto novo e o plano de changes |
 | [prompt-instalar-metodo.md](prompt-instalar-metodo.md) | O prompt que leva o método a um projeto que já existe, sem perder o que ele tem |
@@ -50,7 +50,7 @@ Num terminal: no Windows, o do WSL (Ubuntu); no Mac, o app Terminal.
    | Codex | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` |
    | Antigravity | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` |
 
-   Depois do Codex e do Antigravity, feche o terminal e abra um novo: os comandos `codex` e `agy` só aparecem nos terminais abertos depois do instalador. O modelo de raciocínio mais forte, que a regra "Modelo" pede, não está nos planos gratuitos: no Codex, fica do ChatGPT Plus para cima; no Antigravity, do Google AI Pro para cima.
+   Depois do Codex e do Antigravity, feche o terminal e abra um novo: os comandos `codex` e `agy` só aparecem nos terminais abertos depois do instalador. O modelo de raciocínio mais forte, que o OpenSpec recomenda, não está nos planos gratuitos: no Codex, fica do ChatGPT Plus para cima; no Antigravity, do Google AI Pro para cima.
 
 3. **O OpenSpec**, com o `verify` ligado:
 
@@ -61,7 +61,7 @@ Num terminal: no Windows, o do WSL (Ubuntu); no Mac, o app Terminal.
 
    No seletor do segundo comando: escolha configurar os workflows, deixe os seis já marcados e marque também o `verify`.
 
-   Para atualizar o OpenSpec depois (a IA avisa quando sai versão nova), rode os dois, nesta ordem: `openspec install` baixa a versão nova e troca a que está em `~/.local/bin`; `openspec update` atualiza as skills da sua pasta pessoal (uma vez, em qualquer pasta). Se um assistente estiver aberto, feche e abra de novo.
+   Para atualizar o OpenSpec depois (antes de cada propose, a IA avisa quando sai versão nova), rode os dois, nesta ordem: `openspec install` baixa a versão nova e troca a que está em `~/.local/bin`; `openspec update` atualiza as skills da sua pasta pessoal (uma vez, em qualquer pasta). Se um assistente estiver aberto, feche e abra de novo.
 
 ## 2. Baixar o método
 
