@@ -34,6 +34,7 @@ O `CLAUDE.md` começa com a linha `@AGENTS.md`: não apague essa linha.
 ## Git
 
 - O OpenSpec não usa o git. Convenção: uma branch por change, e `openspec/` vai no commit junto com o código.
+- Antes do primeiro commit com código, crie o `.gitignore` (ou complete o que existir) com os arquivos de dados e os que a stack gera, e diga o que pôs nele.
 - No apply, ao terminar cada grupo de tarefas do `tasks.md`, faça um commit com o código e o `tasks.md`.
 - Não faça merge, `git reset --hard` nem apague branch sem eu pedir.
 - Nunca faça commit de segredos (`.env`, chaves, tokens). Se aparecer um, pare e avise.
