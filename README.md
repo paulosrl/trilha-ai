@@ -1,12 +1,12 @@
 # Trilha AI: desenvolvimento assistido por IA com SDD e OpenSpec
 
-**Versão do método:** 3.6.0, de 30 nov. 2026, para o OpenSpec 2.1 e 2.2.
+**Versão do método:** 3.11.0, de 2 dez. 2026, para o OpenSpec 2.1 e 2.2.
 
 O método é o [OpenSpec](https://openspec.dev) padrão, mais um arquivo de instruções com regras comuns para o Claude Code, o Codex e o Antigravity. Não há script nem programa a instalar além das ferramentas oficiais: tudo são arquivos de texto, nos lugares que cada ferramenta já lê.
 
 | Arquivo | Para que serve |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | As regras: o ciclo do OpenSpec (no fim do propose, a IA lembra que a revisão humana do plano vem antes do commit do plano), a versão do OpenSpec (antes de cada propose, a IA confere a versão instalada e avisa em uma linha se houver versão nova), o contexto limpo, o modelo (a IA não sugere trocar para um modelo mais simples no meio de uma change, porque o OpenSpec recomenda o de raciocínio mais forte do assistente em todas as etapas), o git (a IA cria a branch da change antes do propose, faz o commit do plano quando você o aprova, cria o `.gitignore` antes do primeiro commit com código, faz um commit por grupo de tarefas no apply e, depois do seu "sim", o merge na `main`, a tag e apaga a branch; nunca faz push), a versão (cada change arquivada vira uma versão no `CHANGELOG.md`, com tag) e a seção "Este projeto" (a IA preenche como rodar e testar). O Codex e o Antigravity leem este arquivo |
+| [AGENTS.md](AGENTS.md) | As regras: o ciclo do OpenSpec (no fim do propose, a IA lembra que a revisão humana do plano vem antes do commit do plano), a versão do OpenSpec (antes de cada propose, a IA confere a versão instalada e avisa em uma linha se houver versão nova), o contexto limpo, o modelo (a IA não sugere trocar para um modelo mais simples no meio de uma change), o git (a IA cria a branch da change antes do propose, faz o commit do plano quando você o aprova, cria o `.gitignore` antes do primeiro commit com código, faz um commit por grupo de tarefas no apply e, depois do seu "sim", o merge na `main`, a tag e apaga a branch; nunca faz push), a versão (cada change arquivada vira uma versão no `CHANGELOG.md`, com tag) e a seção "Este projeto" (a IA preenche como rodar e testar) |
 | [CLAUDE.md](CLAUDE.md) | Uma linha só, `@AGENTS.md`, que faz o Claude Code ler o `AGENTS.md` |
 | [prompt-gerar-prd.md](prompt-gerar-prd.md) | O prompt que escreve o PRD de um produto novo e o plano de changes |
 | [prompt-instalar-metodo.md](prompt-instalar-metodo.md) | O prompt que leva o método a um projeto que já existe, sem perder o que ele tem |
@@ -97,7 +97,7 @@ openspec init --tools claude,codex,antigravity --language pt-BR
 cp ~/trilha-ai/AGENTS.md ~/trilha-ai/CLAUDE.md .
 ```
 
-O `openspec init` cria no projeto só a pasta `openspec/`. As skills do OpenSpec ficam na sua pasta pessoal, uma vez só para todos os projetos da máquina: em `~/.agents/skills/` (o Codex lê dali), com links em `~/.claude/skills/` (Claude Code) e `~/.gemini/config/skills/` (Antigravity). Num segundo projeto, elas já estão lá. Se um assistente estiver aberto, feche e abra de novo. As skills vêm da própria CLI: instalá-las não precisa do GitHub nem de internet.
+O `openspec init` cria no projeto só a pasta `openspec/`. As skills do OpenSpec ficam na sua pasta pessoal, uma vez só para todos os projetos da máquina: em `~/.agents/skills/` (o Codex lê dali), com links em `~/.claude/skills/` (Claude Code) e `~/.gemini/config/skills/` (Antigravity). Se um assistente estiver aberto, feche e abra de novo.
 
 O `cp` traz as regras. Não apague a linha `@AGENTS.md` do `CLAUDE.md`: quando existe um `CLAUDE.md`, o Claude Code só lê o `AGENTS.md` por causa dela. As linhas "Rodar:" e "Testar:", no fim do `AGENTS.md`, a IA preenche no primeiro apply em que o projeto passa a rodar.
 
@@ -107,7 +107,7 @@ Para começar o produto, abra o assistente nessa pasta e cole o prompt de [promp
 
 ## 4. Num projeto que já existe
 
-Não copie os dois arquivos por cima: o `CLAUDE.md`, o `AGENTS.md` ou o `GEMINI.md` do projeto seriam substituídos. Na pasta do projeto, com tudo já no commit, abra o assistente e cole o prompt de [prompt-instalar-metodo.md](prompt-instalar-metodo.md), sem mudar nada nele. O prompt acha o molde em `~/trilha-ai` sozinho. Quando o assistente pedir para ler essa pasta, aprove; no `agy`, aprove também o `openspec init`, que grava as skills na sua pasta pessoal.
+Não copie os dois arquivos por cima: o `CLAUDE.md` ou o `AGENTS.md` do projeto seriam substituídos. Na pasta do projeto, com tudo já no commit, abra o assistente e cole o prompt de [prompt-instalar-metodo.md](prompt-instalar-metodo.md), sem mudar nada nele. O prompt acha o molde em `~/trilha-ai` sozinho. Quando o assistente pedir para ler essa pasta, aprove; no `agy`, aprove também o `openspec init`, que grava as skills na sua pasta pessoal.
 
 A IA cria a branch `adota-metodo`, roda o `openspec init`, monta o `AGENTS.md` com as regras do método e leva para ele, com o mesmo texto, as regras que o projeto já tinha no `CLAUDE.md` e no `GEMINI.md`; o `GEMINI.md` fica como estava, e a IA pergunta o que fazer com ele. No fim, mostra um resumo do que mudou no projeto e na sua pasta pessoal e pergunta se pode fazer o commit e o merge da `adota-metodo` na branch de origem. Revise com `git status` e `git diff` e responda: ela só faz o commit e o merge depois do seu "sim". A primeira change continua da versão que o projeto já tem.
 
