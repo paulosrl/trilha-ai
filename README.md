@@ -1,12 +1,12 @@
 # Trilha AI: desenvolvimento assistido por IA com SDD e OpenSpec
 
-**Versão do método:** 3.11.0, de 2 dez. 2026, para o OpenSpec 2.1 e 2.2.
+**Versão do método:** 4.7.0, de 4 dez. 2026, para o OpenSpec 2.1 e 2.2.
 
 O método é o [OpenSpec](https://openspec.dev) padrão, mais um arquivo de instruções com regras comuns para o Claude Code, o Codex e o Antigravity. Não há script nem programa a instalar além das ferramentas oficiais: tudo são arquivos de texto, nos lugares que cada ferramenta já lê.
 
 | Arquivo | Para que serve |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | As regras: o ciclo do OpenSpec (no fim do propose, a IA lembra que a revisão humana do plano vem antes do commit do plano), a versão do OpenSpec (antes de cada propose, a IA confere a versão instalada e avisa em uma linha se houver versão nova), o contexto limpo, o modelo (a IA não sugere trocar para um modelo mais simples no meio de uma change), o git (a IA cria a branch da change antes do propose, faz o commit do plano quando você o aprova, cria o `.gitignore` antes do primeiro commit com código, faz um commit por grupo de tarefas no apply e, depois do seu "sim", o merge na `main`, a tag e apaga a branch; nunca faz push), a versão (cada change arquivada vira uma versão no `CHANGELOG.md`, com tag) e a seção "Este projeto" (a IA preenche como rodar e testar) |
+| [AGENTS.md](AGENTS.md) | As regras: o ciclo do OpenSpec (no fim do propose, a IA lembra que a revisão humana do plano vem antes do commit do plano), a versão do OpenSpec (antes de cada propose, a IA confere a versão instalada e avisa em uma linha se houver versão nova), o contexto limpo, o modelo (a IA não sugere trocar para um modelo mais simples no meio de uma change), o git (a IA cria a branch da change antes do propose, faz o commit do plano quando você o aprova, cria o `.gitignore` antes do primeiro commit com código, faz um commit por grupo de tarefas no apply e, depois do seu "sim", o merge na `main`, a tag e apaga a branch; nunca faz push e, num projeto com remoto, mostra o comando do push pronto depois da integração), a versão (cada change arquivada vira uma versão no `CHANGELOG.md`, com tag) e a seção "Este projeto" (a IA preenche como rodar e testar) |
 | [CLAUDE.md](CLAUDE.md) | Uma linha só, `@AGENTS.md`, que faz o Claude Code ler o `AGENTS.md` |
 | [prompt-gerar-prd.md](prompt-gerar-prd.md) | O prompt que escreve o PRD de um produto novo e o plano de changes |
 | [prompt-instalar-metodo.md](prompt-instalar-metodo.md) | O prompt que leva o método a um projeto que já existe, sem perder o que ele tem |
@@ -123,7 +123,7 @@ Cada mudança é uma change, numa branch própria, que a IA cria antes do propos
 | Conferir | `/openspec-verify-change <nome>` | `$openspec-verify-change` | `/openspec-verify-change` |
 | Arquivar | `/openspec-archive-change <nome>` | `$openspec-archive-change` | `/openspec-archive-change` |
 
-Revise o plano antes do apply e aprove-o no assistente (por exemplo, `Aprovo o plano da change <nome>.`): a IA confere de novo e faz o commit do plano. No fim do apply, ela mostra os testes, o `git log` e o `git status`. Depois do archive, a IA anota a versão no `CHANGELOG.md` e pergunta se pode integrar a change; com o seu "sim", faz o commit, o merge na `main`, a tag e apaga a branch. O git da change fica com a IA: você aprova o plano e responde "sim" à integração. Depois do propose, do apply, do verify e do archive, a IA sugere limpar o contexto (no Claude Code, `/clear`): aceite, porque o estado da change fica no disco.
+Revise o plano antes do apply e aprove-o no assistente (por exemplo, `Aprovo o plano da change <nome>.`): a IA confere de novo e faz o commit do plano. No fim do apply, ela mostra os testes, o `git log` e o `git status`. Depois do archive, a IA anota a versão no `CHANGELOG.md` e pergunta se pode integrar a change; com o seu "sim", faz o commit, o merge na `main`, a tag e apaga a branch. A IA não faz push: num projeto com repositório remoto, ela mostra, depois da integração, o comando pronto para você enviar a `main` e a tag nova (por exemplo, `git push origin main v1.2.0`). O git da change fica com a IA: você aprova o plano e responde "sim" à integração. Depois do propose, do apply, do verify e do archive, a IA sugere limpar o contexto (no Claude Code, `/clear`): aceite, porque o estado da change fica no disco.
 
 Use o modelo de raciocínio mais forte do assistente em todas as etapas, inclusive no archive, que funde o delta na spec viva: é a recomendação do OpenSpec. Não troque para um modelo mais simples no meio de uma change.
 

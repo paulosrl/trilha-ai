@@ -42,7 +42,7 @@ O `CLAUDE.md` começa com a linha `@AGENTS.md`: não apague essa linha.
 - No fim do apply, rode os testes, faça o commit do que sobrou, para o `git status` ficar limpo, e mostre o resultado dos testes, o `git log --oneline` da change e o `git status`.
 - Depois do archive e do `CHANGELOG.md`, pergunte se pode integrar a change e espere o meu "sim". Com ele, faça o commit, o merge da branch na `main`, a tag da versão e apague a branch com `git branch -d`.
 - Antes de criar a branch e antes do merge, se o `git status` não estiver limpo ou se não houver a `main`, pare e avise.
-- Nunca faça push nem `git reset --hard`.
+- Nunca faça push nem `git reset --hard`. Depois da integração, se o projeto tiver um repositório remoto, mostre o comando pronto para eu enviar a `main` e a tag nova (por exemplo, `git push origin main v1.2.0`); sem remoto, não fale do push.
 - Nunca faça commit de segredos (`.env`, chaves, tokens). Se aparecer um, pare e avise.
 
 ## Versão e changelog
